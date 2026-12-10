@@ -20,7 +20,19 @@ jobs:
           java-version: '21'
 
       - name: Extract source
-        run: unzip -q SKARLET-VISUALS-1.4.1-source.zip -d source
+        run: |
+          unzip -q SKARLET-VISUALS-1.4.1-source.zip -d source
+
+      - name: Fix Gradle repositories
+        run: |
+          sed -i 's/RepositoriesMode.FAIL_ON_PROJECT_REPOS/RepositoriesMode.PREFER_PROJECT/' source/SKARLET-CLIENT/settings.gradle
+          cat >> source/SKARLET-CLIENT/build.gradle <<'EOF'
+
+          repositories {
+              maven { url = 'https://maven.fabricmc.net/' }
+              mavenCentral()
+          }
+          EOF
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
