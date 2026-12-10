@@ -20,13 +20,12 @@ jobs:
           java-version: '21'
 
       - name: Extract source
-        run: |
-          unzip -q SKARLET-VISUALS-1.4.1-source.zip -d source
+        run: unzip -q SKARLET-VISUALS-1.4.1-source.zip -d source
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-        gradle-version: '8.11'
+          gradle-version: '8.11'
 
       - name: Build mod
         run: gradle -p source/SKARLET-CLIENT build
@@ -37,4 +36,3 @@ jobs:
           name: SKARLET-VISUALS-1.4.1
           path: source/SKARLET-CLIENT/build/libs/*.jar
           
-      
